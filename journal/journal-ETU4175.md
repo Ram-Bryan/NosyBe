@@ -29,7 +29,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 10 | 18/12/2026 13h17 | 2 | Intégration du devis complet dans `POST /devis` | `597b397` | Appel tarif, remises, taxe et acompte ; rendu des montants | Assemblage réalisé après fusion des méthodes R5–R7 de la personne A |
 | 11 | 18/12/2026 13h21 | 2 | Compléter les notes de calcul financier (R8–R12) | `9b5b94c` | Architecture, cas limites et réponses aux questions 3 et 4 décrits | Cas d’essai fonctionnels à exécuter |
 | 12 | 18/12/2026 13h55 | 3 | Création du service de réservation atomique (R15) | `71ec88c` | Début `BEGIN IMMEDIATE`, recalcul des règles et devis, insertion puis `COMMIT` ; refus/exception avec `ROLLBACK` | Service ajouté dans `ReservationService` |
-| 13 | 18/12/2026 13h58 | 3 | Branchement de `POST /reserver` au service atomique | À compléter après commit | Confirmation avec numéro et acompte ; affichage des refus | Route préparée, syntaxe à vérifier |
+| 13 | 18/12/2026 13h58 | 3 | Branchement de `POST /reserver` au service atomique | `182f2b5` | Confirmation avec numéro et acompte ; affichage des refus | Route reliée au service transactionnel |
+| 14 | 18/12/2026 14h03 | 3 | Démonstration de concurrence avec deux connexions (R15) | À compléter après commit | Base temporaire ; course sans verrou et verrou immédiat | Script préparé dans `concurrence.php` |
 
 ## Relectures croisées
 

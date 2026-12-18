@@ -28,7 +28,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 8 | 18/12/2026 13h10 | Assistant Codex | Calculer l’acompte selon R12 | Gardée | J’ai créé `Acompte::calculer()` avec calcul entier du plafond au millier et paiement intégral à moins de 7 jours | Syntaxe PHP vérifiée ; essais métier à réaliser | `2374dc7` |
 | 9 | 18/12/2026 13h17 | Assistant Codex | Intégrer les calculs R8–R12 au devis et afficher le détail financier | Gardée | J’ai relié le prix des nuits de A aux calculs de remise, taxe et acompte, puis ajouté les lignes du devis | Syntaxes PHP vérifiées ; jeux tarifaires de l’énoncé à réaliser | `597b397` |
 | 10 | 18/12/2026 13h55 | Assistant Codex | Créer le service transactionnel de réservation conforme à R15 | Gardée | J’ai créé `ReservationService::reserver()` avec revalidation, recalcul du devis et insertion sous `BEGIN IMMEDIATE` | Syntaxe PHP vérifiée ; scénario de concurrence et jeux réservation à réaliser | `71ec88c` |
-| 11 | 18/12/2026 13h58 | Assistant Codex | Brancher le formulaire de réservation au service atomique | Gardée | J’ai ajouté `POST /reserver`, qui appelle le service et présente la confirmation ou les refus | Syntaxe PHP à vérifier ; essais réservation à réaliser | À compléter après commit |
+| 11 | 18/12/2026 13h58 | Assistant Codex | Brancher le formulaire de réservation au service atomique | Gardée | J’ai ajouté `POST /reserver`, qui appelle le service et présente la confirmation ou les refus | Syntaxe PHP vérifiée ; essais réservation à réaliser | `182f2b5` |
+| 12 | 18/12/2026 14h03 | Assistant Codex | Écrire le script de preuve de concurrence avec deux connexions SQLite | Gardée | J’ai ajouté une démonstration sur fichiers temporaires : vérification/insertion non atomiques puis verrou immédiat avec `ReservationService` | Syntaxe PHP à vérifier ; script à exécuter | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 
