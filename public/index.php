@@ -5,6 +5,9 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Disponibilite;
+use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,8 +55,71 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
+Flight::route('POST /devis', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    // 1. Récupérer le bungalow et sa capacité
+    $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+    $requete->execute([':id' => $saisie['id_bungalow']]);
+    $bungalow = $requete->fetch();
+
+    if (!$bungalow) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => [
+                'erreurs' => ['Le bungalow demandé n’existe pas.'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+        ]);
+        return;
+    }
+
+    // 2. Validation métier (dates, capacité, champs obligatoires…)
+    $erreurs = ValidationDemande::erreurs($saisie, $jour, (int) $bungalow['capacite']);
+
+    // 3. Vérification de disponibilité (uniquement si la saisie est valide)
+    if ($erreurs === []) {
+        $arrivee = Dates::lire($saisie['arrivee']);
+        $depart = Dates::lire($saisie['depart']);
+
+        if ($arrivee === null || $depart === null) {
+            $erreurs[] = 'Les dates doivent être de vraies dates au format AAAA-MM-JJ.';
+        } elseif ($saisie['depart'] <= $saisie['arrivee']) {
+            $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
+        } else {
+            $conflits = Disponibilite::compterReservationsEnConflit(
+                $db,
+                $saisie['id_bungalow'],
+                $saisie['arrivee'],
+                $saisie['depart']
+            );
+            if ($conflits > 0) {
+                $erreurs[] = 'Le bungalow est indisponible pour cette période.';
+            }
+        }
+    }
+
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'resultat' => [
+            'erreurs' => $erreurs,
+            'lignes' => [],
+            'detail' => [],
+            'reservable' => $erreurs === [],
+        ],
+        'message' => $erreurs === []
+            ? ['type' => 'ok', 'texte' => 'Bungalow disponible pour cette période.']
+            : null,
+    ]);
+});
+
+// Routes restantes à ajouter (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 

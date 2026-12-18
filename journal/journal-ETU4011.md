@@ -15,10 +15,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
+| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d’essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 | 18/12/2026, 12h11 | 1 | Validation des dates, de la capacité et des adultes/durée (R1, R3, R4) | `b4396ff` | Cas capacité Ylang 2/1 ; date invalide avec `curl` ; autres refus combinés vérifiés | Syntaxe PHP vérifiée ; R2 laissé à B |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
