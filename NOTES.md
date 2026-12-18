@@ -29,7 +29,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. Deux sejour se chevauchent si : arrivee 1 < depart 2 et arrive2 < depart 1
 2. L'arrivée peut avoir lieu le jour du départ d'un autre client parce que le jour du départ n'est pas une nuit réservée. Par exemple, un client quitte le bungalow le matin du 14 janvier, l'équipe fait le ménage dans la journée, puis le client suivant arrive le 14 janvier. Les deux séjours n'ont aucune nuit en commun.
 
 ## Bogue le plus instructif

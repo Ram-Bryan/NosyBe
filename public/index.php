@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -56,43 +57,62 @@ Flight::route('GET /', fn () => page());
 
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
+    $jour = jourDuFormulaire();
     $db = Base::ouvrir();
-    $erreurs = [];
 
-    $arrivee = Dates::lire($saisie['arrivee']);
-    $depart = Dates::lire($saisie['depart']);
+    // 1. Récupérer le bungalow et sa capacité
+    $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+    $requete->execute([':id' => $saisie['id_bungalow']]);
+    $bungalow = $requete->fetch();
 
-    // Ces garde-fous évitent d'interroger la disponibilité avec des dates invalides.
-    if ($arrivee === null || $depart === null) {
-        $erreurs[] = 'Les dates doivent être de vraies dates au format AAAA-MM-JJ.';
-    } elseif ($saisie['depart'] <= $saisie['arrivee']) {
-        $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
-    } elseif ($saisie['arrivee'] < jourDuFormulaire()) {
-        $erreurs[] = 'L’arrivée ne peut pas être dans le passé.';
+    if (!$bungalow) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => [
+                'erreurs' => ['Le bungalow demandé n’existe pas.'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+        ]);
+        return;
     }
 
-    $bungalow = $db->prepare('SELECT id FROM bungalow WHERE id = :id');
-    $bungalow->execute([':id' => $saisie['id_bungalow']]);
-    if ($bungalow->fetchColumn() === false) {
-        $erreurs[] = 'Le bungalow demandé n’existe pas.';
-    }
+    // 2. Validation métier (dates, capacité, champs obligatoires…)
+    $erreurs = ValidationDemande::erreurs($saisie, $jour, (int) $bungalow['capacite']);
 
+    // 3. Vérification de disponibilité (uniquement si la saisie est valide)
     if ($erreurs === []) {
-        $conflits = Disponibilite::compterReservationsEnConflit(
-            $db,
-            $saisie['id_bungalow'],
-            $saisie['arrivee'],
-            $saisie['depart']
-        );
-        if ($conflits > 0) {
-            $erreurs[] = 'Le bungalow est indisponible pour cette période.';
+        $arrivee = Dates::lire($saisie['arrivee']);
+        $depart = Dates::lire($saisie['depart']);
+
+        if ($arrivee === null || $depart === null) {
+            $erreurs[] = 'Les dates doivent être de vraies dates au format AAAA-MM-JJ.';
+        } elseif ($saisie['depart'] <= $saisie['arrivee']) {
+            $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
+        } else {
+            $conflits = Disponibilite::compterReservationsEnConflit(
+                $db,
+                $saisie['id_bungalow'],
+                $saisie['arrivee'],
+                $saisie['depart']
+            );
+            if ($conflits > 0) {
+                $erreurs[] = 'Le bungalow est indisponible pour cette période.';
+            }
         }
     }
 
     page([
         'saisie' => $saisie,
-        'jour' => jourDuFormulaire(),
-        'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false],
+        'jour' => $jour,
+        'resultat' => [
+            'erreurs' => $erreurs,
+            'lignes' => [],
+            'detail' => [],
+            'reservable' => $erreurs === [],
+        ],
         'message' => $erreurs === []
             ? ['type' => 'ok', 'texte' => 'Bungalow disponible pour cette période.']
             : null,
