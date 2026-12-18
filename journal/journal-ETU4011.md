@@ -28,9 +28,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `65de0fc` (R2/B) | J'ai demandé de vérifier que la disponibilité était bien reliée aux validations R1/R3/R4 et que la date invalide affichait un seul refus | La disponibilité a été intégrée à `/devis` lors de la fusion du niveau 1 |
+| 2 | `9b5b94c` (N2/B) | J'ai vérifié que les noms des méthodes utilisées par le devis (`prixNuit`, remises, taxe, acompte) étaient cohérents, ainsi que le cas d'une arrivée dans moins de 7 jours |  |
+| 3 | `77e68ce` (R15/B) | J'ai relu le service : `BEGIN IMMEDIATE` est lancé avant les contrôles et l'insertion ; les refus et les exceptions entraînent un rollback. J'ai aussi vérifié le script de concurrence | `php concurrence.php` s'est exécuté avec succès |
 
 ## Étiquettes de fin de niveau posées par moi
 
