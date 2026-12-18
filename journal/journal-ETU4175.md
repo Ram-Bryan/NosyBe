@@ -25,7 +25,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12/2026 12h59 | 2 | Calcul du pourcentage de remise de fidélité (R9) | `933b276` | Syntaxe PHP vérifiée ; jeux de fidélité à faire | Le calcul de haute saison est fourni en paramètre par l'appelant |
 | 7 | 18/12/2026 13h03 | 2 | Choix et calcul de la remise retenue (R10) | `8dcc160` | Remise la plus forte retenue ; égalité favorable à la durée ; arrondi à l'ariary | Méthode ajoutée dans `Remises` |
 | 8 | 18/12/2026 13h04 | 2 | Calcul de la taxe de séjour (R11) | `d128ac6` | 2 000 Ar par adulte, sur 7 nuits au plus | Méthode ajoutée dans `TaxeSejour` |
-| 9 | 18/12/2026 13h10 | 2 | Calcul de l’acompte (R12) | À compléter après commit | 30 % du net arrondi au millier supérieur ; net entier si arrivée dans moins de 7 jours | Méthode préparée dans `Acompte` |
+| 9 | 18/12/2026 13h10 | 2 | Calcul de l’acompte (R12) | `2374dc7` | 30 % du net arrondi au millier supérieur ; net entier si arrivée dans moins de 7 jours | Méthode ajoutée dans `Acompte` |
+| 10 | 18/12/2026 13h17 | 2 | Intégration du devis complet dans `POST /devis` | À compléter après commit | Appel tarif, remises, taxe et acompte ; rendu des montants | Assemblage réalisé après fusion des méthodes R5–R7 de la personne A |
 
 ## Relectures croisées
 

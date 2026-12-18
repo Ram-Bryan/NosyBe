@@ -25,7 +25,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 5 | 18/12/2026 12h59 | Assistant Codex | Ajouter le calcul de la remise de fidélité selon R9 | Gardée | J’ai ajouté le comptage SQL des séjours terminés et les seuils de 5 % et 8 %, avec le cas haute saison en paramètre | Syntaxe PHP vérifiée ; essais métier à réaliser | `933b276` |
 | 6 | 18/12/2026 13h03 | Assistant Codex | Choisir et calculer la remise applicable selon R10 | Gardée | J’ai ajouté la sélection du taux le plus fort, la priorité durée en cas d’égalité et l’arrondi entier | Syntaxe PHP vérifiée ; essais métier à réaliser | `8dcc160` |
 | 7 | 18/12/2026 13h04 | Assistant Codex | Calculer la taxe de séjour selon R11 | Gardée | J’ai créé `TaxeSejour::calculer()` avec les sept premières nuits seulement | Syntaxe PHP vérifiée ; essais métier à réaliser | `d128ac6` |
-| 8 | 18/12/2026 13h10 | Assistant Codex | Calculer l’acompte selon R12 | Gardée | J’ai créé `Acompte::calculer()` avec calcul entier du plafond au millier et paiement intégral à moins de 7 jours | Syntaxe PHP vérifiée ; essais métier à réaliser | À compléter après commit |
+| 8 | 18/12/2026 13h10 | Assistant Codex | Calculer l’acompte selon R12 | Gardée | J’ai créé `Acompte::calculer()` avec calcul entier du plafond au millier et paiement intégral à moins de 7 jours | Syntaxe PHP vérifiée ; essais métier à réaliser | `2374dc7` |
+| 9 | 18/12/2026 13h17 | Assistant Codex | Intégrer les calculs R8–R12 au devis et afficher le détail financier | Gardée | J’ai relié le prix des nuits de A aux calculs de remise, taxe et acompte, puis ajouté les lignes du devis | Syntaxes PHP vérifiées ; jeux tarifaires de l’énoncé à réaliser | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 

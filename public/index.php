@@ -5,10 +5,14 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Acompte;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\Remises;
+use Bungalows\Saison;
 use Bungalows\SejourMinimal;
 use Bungalows\Tarif;
+use Bungalows\TaxeSejour;
 use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -117,14 +121,47 @@ Flight::route('POST /devis', function (): void {
     if ($erreurs === []) {
         $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
         $sousTotal = 0;
+        $sejourContientHauteSaison = false;
         foreach ($nuits as $nuit) {
             $prix = Tarif::prixNuit((int) $bungalow['prix_base'], $nuit);
             $detail[] = [$nuit, $prix];
             $sousTotal += $prix;
+            if (Saison::coefficientPour($nuit) === 150) {
+                $sejourContientHauteSaison = true;
+            }
         }
+
+        $pourcentageLongueDuree = Remises::pourcentageLongueDuree(count($nuits));
+        $pourcentageFidelite = Remises::pourcentageFidelite(
+            $db,
+            $saisie['email'],
+            $jour,
+            $sejourContientHauteSaison
+        );
+        $remise = Remises::calculerRemise(
+            $sousTotal,
+            $pourcentageLongueDuree,
+            $pourcentageFidelite
+        );
+        $net = $sousTotal - $remise['montant'];
+        $taxe = TaxeSejour::calculer($saisie['adultes'], count($nuits));
+        $total = $net + $taxe;
+        $joursAvantArrivee = Dates::ecartJours($jour, $saisie['arrivee']);
+        $acompte = Acompte::calculer($net, $joursAvantArrivee);
+
         $lignes = [
             ['Nombre de nuits', count($nuits) . ' nuits'],
             ['Sous-total des nuits', $sousTotal],
+            [
+                $remise['type'] === null
+                    ? 'Remise'
+                    : 'Remise ' . $remise['type'] . ' (' . $remise['pourcentage'] . ' %)',
+                $remise['type'] === null ? 'Aucune' : $remise['montant'],
+            ],
+            ['Net des nuits après remise', $net],
+            ['Taxe de séjour (à payer sur place)', $taxe],
+            ['Total du séjour', $total],
+            ['Acompte à verser en ligne', $acompte],
         ];
     }
 
@@ -138,7 +175,7 @@ Flight::route('POST /devis', function (): void {
             'reservable' => $erreurs === [],
         ],
         'message' => $erreurs === []
-            ? ['type' => 'ok', 'texte' => 'Bungalow disponible pour cette période.']
+            ? ['type' => 'ok', 'texte' => 'Devis calculé. Bungalow disponible pour cette période.']
             : null,
     ]);
 });
