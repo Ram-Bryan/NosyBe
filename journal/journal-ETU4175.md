@@ -30,7 +30,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 11 | 18/12/2026 13h21 | 2 | Compléter les notes de calcul financier (R8–R12) | `9b5b94c` | Architecture, cas limites et réponses aux questions 3 et 4 décrits | Cas d’essai fonctionnels à exécuter |
 | 12 | 18/12/2026 13h55 | 3 | Création du service de réservation atomique (R15) | `71ec88c` | Début `BEGIN IMMEDIATE`, recalcul des règles et devis, insertion puis `COMMIT` ; refus/exception avec `ROLLBACK` | Service ajouté dans `ReservationService` |
 | 13 | 18/12/2026 13h58 | 3 | Branchement de `POST /reserver` au service atomique | `182f2b5` | Confirmation avec numéro et acompte ; affichage des refus | Route reliée au service transactionnel |
-| 14 | 18/12/2026 14h03 | 3 | Démonstration de concurrence avec deux connexions (R15) | À compléter après commit | Base temporaire ; course sans verrou et verrou immédiat | Script préparé dans `concurrence.php` |
+| 14 | 18/12/2026 14h03 | 3 | Démonstration de concurrence avec deux connexions (R15) | `6d56e5e` | Base temporaire ; course sans verrou et verrou immédiat | Script ajouté dans `concurrence.php` |
+| 15 | 18/12/2026 14h11 | 3 | Documenter la course concurrente et le verrou immédiat | À compléter après commit | Séquence sans verrou et effet de `BEGIN IMMEDIATE` expliqués | Script de concurrence indiqué comme essai à exécuter |
 
 ## Relectures croisées
 

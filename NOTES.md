@@ -26,6 +26,8 @@
 | `src/Remises.php` (`Bungalows\Remises`) | Calcule les remises de durée et fidélité, puis choisit et calcule la remise retenue (R8–R10) |
 | `src/TaxeSejour.php` (`Bungalows\TaxeSejour`) | Calcule la taxe sur les sept premières nuits (R11) |
 | `src/Acompte.php` (`Bungalows\Acompte`) | Calcule l'acompte en ligne selon le net et le délai avant l'arrivée (R12) |
+| `src/ReservationService.php` (`Bungalows\ReservationService`) | Revalide, recalcule et insère une réservation dans une transaction immédiate (R15) |
+| `concurrence.php` | Démontre la course concurrente avec deux connexions SQLite |
 | `app/views/accueil.php` | Affichage du formulaire, des résultats et des réservations |
 
 ## Cas limites repérés (au moins 5)
@@ -39,6 +41,8 @@
 | 5 | R10 | Taux de fidélité égal au taux de durée | Une seule remise est retenue, celle de durée | Comparer `calculerRemise()` à un cas d'égalité ; essai à exécuter |
 | 6 | R11 | Séjour de 14 nuits, deux adultes | Taxer 7 nuits seulement : 28 000 Ar | Refaire l'exemple F de l'énoncé ; essai à exécuter |
 | 7 | R12 | Arrivée dans exactement 7 jours, puis 6 jours | À 7 jours, acompte de 30 % arrondi au millier ; à 6 jours, net entier | Comparer aux règles de R12 ; essais à exécuter |
+| 8 | R15 | Deux demandes simultanées pour la même période | Une seule réservation doit être confirmée | Exécuter `php concurrence.php` ; à faire |
+| 9 | R15 | La seconde demande arrive pendant que la première détient le verrou | Elle ne peut pas vérifier puis insérer avant la première | Exécuter `php concurrence.php` ; à faire |
 
 ## Table de décision de l'annulation
 
@@ -52,6 +56,7 @@
 2. L'arrivée peut avoir lieu le jour du départ d'un autre client parce que le jour du départ n'est pas une nuit réservée. Par exemple, un client quitte le bungalow le matin du 14 janvier, l'équipe fait le ménage dans la journée, puis le client suivant arrive le 14 janvier. Les deux séjours n'ont aucune nuit en commun.
 3. Dans l'exemple C, la remise de fidélité est calculable, mais la remise longue durée (10 %) est plus élevée que celle de fidélité (8 %) : R10 interdit de cumuler et retient la plus forte. Dans l'exemple E, la remise de fidélité n'est pas applicable selon R9, car au moins une nuit est en haute saison ; il n'y a donc pas deux remises à comparer.
 4. La taxe vaut 2 000 Ar par adulte pour les sept premières nuits seulement. Avec deux adultes : `2 000 × 2 × 7 = 28 000 Ar` ; les sept nuits restantes ne sont pas taxées.
+7. Sans verrou, A et B peuvent toutes deux vérifier la même période libre avant qu'aucune insertion n'ait lieu. A insère et valide, puis B insère en se fiant à son contrôle précédent : il y a alors deux réservations qui se chevauchent. `BEGIN IMMEDIATE` prend le verrou d'écriture avant le contrôle de disponibilité. Le second processus ne peut pas faire son contrôle et son insertion pendant que le premier détient ce verrou ; après le commit de A, son contrôle voit le conflit et refuse la réservation.
 
 ## Bogue le plus instructif
 
