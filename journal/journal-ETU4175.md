@@ -36,7 +36,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `b4396ff` | Relecture de R1/R3/R4 : prévoir le refus d'un nombre d'enfants négatif ; la validation actuelle pourrait sous-estimer les places occupées sur un POST direct | Correction ajoutée dans `9bc385c` |
-| 2 | | | |
+| 2 | `6931477` | Relecture statique de R5–R7 (commits `3e12faf`, `9de6047`, `6931477`) : bornes saisonnières, nuits de vendredi/samedi, arrondi et nuits incluses pour le minimum sont cohérents ; aucune correction de code relevée | Aucune correction demandée ; jeux A–D et cas R7 restent à vérifier |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
