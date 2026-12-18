@@ -21,6 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12/2026 12h03| 1 | Ajout des périodes de fermeture au comptage des conflits (R2) | `68a65d3` | Syntaxe PHP vérifiée ; essais fermeture à refaire après intégration | Requête unique sur réservations confirmées et fermetures |
 | 3 | 18/12/2026 12h07 | 1 | Branchement du contrôle R2 sur `POST /devis` | `65de0fc` | Syntaxe PHP vérifiée ; essais formulaire à réaliser | La validation complète R1, R3 et R4 reste à intégrer avec la personne A |
 | 4 | 18/12/2026 12h13 | 1 | Réponse à la question 2 dans `NOTES.md` | `6e89ee2` | Explication du chevauchement des nuits et du ménage entre deux clients | Départ et arrivée le même jour ne partagent aucune nuit |
+| 5 | 18/12/2026 12h55 | 2 | Calcul du pourcentage de remise longue durée (R8) | À compléter après commit | Seuils 7 nuits : 10 % ; 14 nuits : 15 % | Méthode préparée dans `Remises` |
 
 ## Relectures croisées
 
@@ -28,7 +29,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `b4396ff` | Relecture de R1/R3/R4 : prévoir le refus d'un nombre d'enfants négatif ; la validation actuelle pourrait sous-estimer les places occupées sur un POST direct | Correction ajoutée ; hash à noter après commit |
+| 1 | `b4396ff` | Relecture de R1/R3/R4 : prévoir le refus d'un nombre d'enfants négatif ; la validation actuelle pourrait sous-estimer les places occupées sur un POST direct | Correction ajoutée dans `9bc385c` |
 | 2 | | | |
 | 3 | | | |
 
