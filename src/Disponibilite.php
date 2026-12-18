@@ -9,11 +9,10 @@ use PDO;
 final class Disponibilite
 {
     /**
-     * Compte les réservations confirmées qui chevauchent la période demandée.
+     * Compte les réservations confirmées et fermetures qui chevauchent la période.
      *
-     * Les séjours sont des périodes semi-ouvertes : le jour de départ n'est
-     * pas une nuit. Deux séjours consécutifs ne se chevauchent donc pas.
-     * Une réservation peut être exclue, par exemple lors d'une modification.
+     * Les périodes sont semi-ouvertes : le jour de départ ou de fin n'est pas
+     * une nuit bloquée. Une réservation peut être exclue lors d'une modification.
      */
     public static function compterReservationsEnConflit(
         PDO $db,
@@ -24,12 +23,23 @@ final class Disponibilite
     ): int {
         $sql = <<<'SQL'
             SELECT COUNT(*)
-            FROM reservation
-            WHERE id_bungalow = :id_bungalow
-              AND statut = 'CONFIRMEE'
-              AND arrivee < :depart
-              AND depart > :arrivee
-              AND (:id_ignore IS NULL OR id <> :id_ignore)
+            FROM (
+                SELECT id
+                FROM reservation
+                WHERE id_bungalow = :id_bungalow
+                  AND statut = 'CONFIRMEE'
+                  AND arrivee < :depart
+                  AND depart > :arrivee
+                  AND (:id_ignore IS NULL OR id <> :id_ignore)
+
+                UNION ALL
+
+                SELECT id
+                FROM fermeture
+                WHERE id_bungalow = :id_bungalow
+                  AND debut < :depart
+                  AND fin > :arrivee
+            ) AS conflits
             SQL;
 
         $requete = $db->prepare($sql);

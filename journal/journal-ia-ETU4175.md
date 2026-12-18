@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAMBOLIARISOA Tsihoarana Hasinarivo Bryan
+**Numéro étudiant :** ETU004175
+**Binôme avec :** RAHARINJATOVO Ianjara Nomena (ETU004011)
 
 ## Règle
 
@@ -18,9 +18,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
+| 1 | 18/12/2026 | Assistant Codex | Ajouter le comptage SQL des réservations en conflit pour ma tâche R2 | Gardée, avec paramètres liés et période semi-ouverte | J’ai ajouté `Disponibilite::compterReservationsEnConflit()` | Syntaxe PHP vérifiée ; cas fonctionnels à vérifier au branchement | `d6fb681` |
+| 2 | 18/12/2026 | Assistant Codex | Ajouter les fermetures au contrôle SQL de disponibilité | Gardée | J’ai étendu la requête avec un `UNION ALL` sur `fermeture` et gardé les bornes semi-ouvertes | Syntaxe PHP et paramètres liés à vérifier | À compléter |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
