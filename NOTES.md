@@ -13,7 +13,14 @@
 
 ## Architecture choisie
 
-Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+| Fichier / classe | Rôle |
+|---|---|
+| `public/index.php` | Déclare les routes Flight, lit les champs de la demande et prépare les données envoyées à la vue |
+| `src/Base.php` (`Bungalows\Base`) | Ouvre la base SQLite et initialise le schéma et les données de démonstration |
+| `src/Dates.php` (`Bungalows\Dates`) | Valide les dates et fournit les opérations sur les nuits et les écarts en jours |
+| `src/ValidationDemande.php` (`Bungalows\ValidationDemande`) | Vérifie les règles de date, durée, adultes et capacité (R1, R3, R4) |
+| `src/Disponibilite.php` (`Bungalows\Disponibilite`) | Compte en une requête SQL les réservations confirmées et fermetures en conflit (R2) |
+| `app/views/accueil.php` | Affiche le formulaire, le résultat du devis et les réservations |
 
 ## Cas limites repérés (au moins 5)
 
