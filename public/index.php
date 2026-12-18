@@ -7,6 +7,8 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\SejourMinimal;
+use Bungalows\Tarif;
 use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -61,7 +63,7 @@ Flight::route('POST /devis', function (): void {
     $db = Base::ouvrir();
 
     // 1. Récupérer le bungalow et sa capacité
-    $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+    $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = :id');
     $requete->execute([':id' => $saisie['id_bungalow']]);
     $bungalow = $requete->fetch();
 
@@ -101,7 +103,29 @@ Flight::route('POST /devis', function (): void {
             if ($conflits > 0) {
                 $erreurs[] = 'Le bungalow est indisponible pour cette période.';
             }
+
+            $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+            $minimum = SejourMinimal::nuitsMinimales($saisie['arrivee'], $saisie['depart']);
+            if (count($nuits) < $minimum) {
+                $erreurs[] = "La durée minimale pour cette période est de {$minimum} nuits.";
+            }
         }
+    }
+
+    $detail = [];
+    $lignes = [];
+    if ($erreurs === []) {
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+        $sousTotal = 0;
+        foreach ($nuits as $nuit) {
+            $prix = Tarif::prixNuit((int) $bungalow['prix_base'], $nuit);
+            $detail[] = [$nuit, $prix];
+            $sousTotal += $prix;
+        }
+        $lignes = [
+            ['Nombre de nuits', count($nuits) . ' nuits'],
+            ['Sous-total des nuits', $sousTotal],
+        ];
     }
 
     page([
@@ -109,8 +133,8 @@ Flight::route('POST /devis', function (): void {
         'jour' => $jour,
         'resultat' => [
             'erreurs' => $erreurs,
-            'lignes' => [],
-            'detail' => [],
+            'lignes' => $lignes,
+            'detail' => $detail,
             'reservable' => $erreurs === [],
         ],
         'message' => $erreurs === []
