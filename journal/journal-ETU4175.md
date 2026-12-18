@@ -28,7 +28,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 9 | 18/12/2026 13h10 | 2 | Calcul de l’acompte (R12) | `2374dc7` | 30 % du net arrondi au millier supérieur ; net entier si arrivée dans moins de 7 jours | Méthode ajoutée dans `Acompte` |
 | 10 | 18/12/2026 13h17 | 2 | Intégration du devis complet dans `POST /devis` | `597b397` | Appel tarif, remises, taxe et acompte ; rendu des montants | Assemblage réalisé après fusion des méthodes R5–R7 de la personne A |
 | 11 | 18/12/2026 13h21 | 2 | Compléter les notes de calcul financier (R8–R12) | `9b5b94c` | Architecture, cas limites et réponses aux questions 3 et 4 décrits | Cas d’essai fonctionnels à exécuter |
-| 12 | 18/12/2026 13h55 | 3 | Création du service de réservation atomique (R15) | À compléter après commit | Début `BEGIN IMMEDIATE`, recalcul des règles et devis, insertion puis `COMMIT` ; refus/exception avec `ROLLBACK` | Code préparé dans `ReservationService` |
+| 12 | 18/12/2026 13h55 | 3 | Création du service de réservation atomique (R15) | `71ec88c` | Début `BEGIN IMMEDIATE`, recalcul des règles et devis, insertion puis `COMMIT` ; refus/exception avec `ROLLBACK` | Service ajouté dans `ReservationService` |
+| 13 | 18/12/2026 13h58 | 3 | Branchement de `POST /reserver` au service atomique | À compléter après commit | Confirmation avec numéro et acompte ; affichage des refus | Route préparée, syntaxe à vérifier |
 
 ## Relectures croisées
 

@@ -9,6 +9,7 @@ use Bungalows\Acompte;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
 use Bungalows\Remises;
+use Bungalows\ReservationService;
 use Bungalows\Saison;
 use Bungalows\SejourMinimal;
 use Bungalows\Tarif;
@@ -180,8 +181,75 @@ Flight::route('POST /devis', function (): void {
     ]);
 });
 
+Flight::route('POST /reserver', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    try {
+        $reservation = ReservationService::reserver($db, $saisie, $jour);
+    } catch (\Throwable $erreur) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => [
+                'erreurs' => ['Une erreur est survenue pendant l’enregistrement. Veuillez réessayer.'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+        ]);
+        return;
+    }
+
+    if (!$reservation['ok']) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => [
+                'erreurs' => $reservation['erreurs'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+        ]);
+        return;
+    }
+
+    $devis = $reservation['devis'];
+    $remise = $devis['remise'];
+    $lignes = [
+        ['Nombre de nuits', $devis['nombre_nuits'] . ' nuits'],
+        ['Sous-total des nuits', $devis['sous_total']],
+        [
+            $remise['type'] === null
+                ? 'Remise'
+                : 'Remise ' . $remise['type'] . ' (' . $remise['pourcentage'] . ' %)',
+            $remise['type'] === null ? 'Aucune' : $remise['montant'],
+        ],
+        ['Net des nuits après remise', $devis['net']],
+        ['Taxe de séjour (à payer sur place)', $devis['taxe']],
+        ['Total du séjour', $devis['total']],
+        ['Acompte versé en ligne', $devis['acompte']],
+    ];
+
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => $lignes,
+            'detail' => $reservation['detail'],
+            'reservable' => false,
+        ],
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Réservation n°' . $reservation['id'] . ' confirmée. L’acompte est enregistré comme versé.',
+        ],
+    ]);
+});
+
 // Routes restantes à ajouter (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
