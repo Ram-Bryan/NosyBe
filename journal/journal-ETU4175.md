@@ -21,6 +21,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12/2026 12h03| 1 | Ajout des périodes de fermeture au comptage des conflits (R2) | `68a65d3` | Syntaxe PHP vérifiée ; essais fermeture à refaire après intégration | Requête unique sur réservations confirmées et fermetures |
 | 3 | 18/12/2026 12h07 | 1 | Branchement du contrôle R2 sur `POST /devis` | `65de0fc` | Syntaxe PHP vérifiée ; essais formulaire à réaliser | La validation complète R1, R3 et R4 reste à intégrer avec la personne A |
 | 4 | 18/12/2026 12h13 | 1 | Réponse à la question 2 dans `NOTES.md` | `6e89ee2` | Explication du chevauchement des nuits et du ménage entre deux clients | Départ et arrivée le même jour ne partagent aucune nuit |
+| 5 | 18/12/2026 12h56 | 2 | Calcul du pourcentage de remise longue durée (R8) | `5e343ab` | Seuils 7 nuits : 10 % ; 14 nuits : 15 % | Méthode ajoutée dans `Remises` |
+| 6 | 18/12/2026 12h59 | 2 | Calcul du pourcentage de remise de fidélité (R9) | `933b276` | Syntaxe PHP vérifiée ; jeux de fidélité à faire | Le calcul de haute saison est fourni en paramètre par l'appelant |
+| 7 | 18/12/2026 13h03 | 2 | Choix et calcul de la remise retenue (R10) | `8dcc160` | Remise la plus forte retenue ; égalité favorable à la durée ; arrondi à l'ariary | Méthode ajoutée dans `Remises` |
+| 8 | 18/12/2026 13h04 | 2 | Calcul de la taxe de séjour (R11) | `d128ac6` | 2 000 Ar par adulte, sur 7 nuits au plus | Méthode ajoutée dans `TaxeSejour` |
+| 9 | 18/12/2026 13h10 | 2 | Calcul de l’acompte (R12) | `2374dc7` | 30 % du net arrondi au millier supérieur ; net entier si arrivée dans moins de 7 jours | Méthode ajoutée dans `Acompte` |
+| 10 | 18/12/2026 13h17 | 2 | Intégration du devis complet dans `POST /devis` | `597b397` | Appel tarif, remises, taxe et acompte ; rendu des montants | Assemblage réalisé après fusion des méthodes R5–R7 de la personne A |
+| 11 | 18/12/2026 13h21 | 2 | Compléter les notes de calcul financier (R8–R12) | À compléter après commit | Architecture, cas limites et réponses aux questions 3 et 4 décrits | Cas d’essai fonctionnels à exécuter |
 
 ## Relectures croisées
 
@@ -28,8 +35,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `b4396ff` | Relecture de R1/R3/R4 : prévoir le refus d'un nombre d'enfants négatif ; la validation actuelle pourrait sous-estimer les places occupées sur un POST direct | Correction ajoutée ; hash à noter après commit |
-| 2 | | | |
+| 1 | `b4396ff` | Relecture de R1/R3/R4 : prévoir le refus d'un nombre d'enfants négatif ; la validation actuelle pourrait sous-estimer les places occupées sur un POST direct | Correction ajoutée dans `9bc385c` |
+| 2 | `6931477` | Relecture statique de R5–R7 (commits `3e12faf`, `9de6047`, `6931477`) : bornes saisonnières, nuits de vendredi/samedi, arrondi et nuits incluses pour le minimum sont cohérents ; aucune correction de code relevée | Aucune correction demandée ; jeux A–D et cas R7 restent à vérifier |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi

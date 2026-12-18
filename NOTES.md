@@ -15,18 +15,30 @@
 
 | Fichier / classe | Rôle |
 |---|---|
-| `public/index.php` | Déclare les routes Flight, lit les champs de la demande et prépare les données envoyées à la vue |
-| `src/Base.php` (`Bungalows\Base`) | Ouvre la base SQLite et initialise le schéma et les données de démonstration |
-| `src/Dates.php` (`Bungalows\Dates`) | Valide les dates et fournit les opérations sur les nuits et les écarts en jours |
-| `src/ValidationDemande.php` (`Bungalows\ValidationDemande`) | Vérifie les règles de date, durée, adultes et capacité (R1, R3, R4) |
-| `src/Disponibilite.php` (`Bungalows\Disponibilite`) | Compte en une requête SQL les réservations confirmées et fermetures en conflit (R2) |
-| `app/views/accueil.php` | Affiche le formulaire, le résultat du devis et les réservations |
+| `public/index.php` | Routes Flight, lecture de la demande et préparation des données envoyées à la vue |
+| `src/Base.php` (`Bungalows\Base`) | Ouverture de la base SQLite et initialisation du schéma et des données |
+| `src/Dates.php` (`Bungalows\Dates`) | Validation des dates et opérations sur les nuits et les écarts en jours |
+| `src/ValidationDemande.php` (`Bungalows\ValidationDemande`) | Validation des dates, durée, adultes et capacité (R1, R3, R4) |
+| `src/Disponibilite.php` (`Bungalows\Disponibilite`) | Comptage SQL des réservations confirmées et fermetures en conflit (R2) |
+| `src/Saison.php` (`Bungalows\Saison`) | Retourne le coefficient de saison d'une nuit (R5) |
+| `src/Tarif.php` (`Bungalows\Tarif`) | Calcule le prix d'une nuit selon la saison et le week-end (R6) |
+| `src/SejourMinimal.php` (`Bungalows\SejourMinimal`) | Détermine la durée minimale du séjour selon les nuits incluses (R7) |
+| `src/Remises.php` (`Bungalows\Remises`) | Calcule les remises de durée et fidélité, puis choisit et calcule la remise retenue (R8–R10) |
+| `src/TaxeSejour.php` (`Bungalows\TaxeSejour`) | Calcule la taxe sur les sept premières nuits (R11) |
+| `src/Acompte.php` (`Bungalows\Acompte`) | Calcule l'acompte en ligne selon le net et le délai avant l'arrivée (R12) |
+| `app/views/accueil.php` | Affichage du formulaire, des résultats et des réservations |
 
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R8 | 6 puis 7 nuits | 0 %, puis 10 % | Comparer aux seuils de `pourcentageLongueDuree()` ; essai à exécuter |
+| 2 | R8 | 13 puis 14 nuits | 10 %, puis 15 % | Comparer aux seuils de `pourcentageLongueDuree()` ; essai à exécuter |
+| 3 | R9 | Courriel avec majuscules et espaces extérieurs ; départ le jour simulé | Le séjour confirmé terminé est compté malgré les différences de casse et espaces | Essai sur les réservations de démonstration avec variante du courriel ; à exécuter |
+| 4 | R9 | Client fidèle, avec au moins une nuit haute saison | Aucune remise de fidélité n'est applicable | Refaire l'exemple E de l'énoncé ; essai à exécuter |
+| 5 | R10 | Taux de fidélité égal au taux de durée | Une seule remise est retenue, celle de durée | Comparer `calculerRemise()` à un cas d'égalité ; essai à exécuter |
+| 6 | R11 | Séjour de 14 nuits, deux adultes | Taxer 7 nuits seulement : 28 000 Ar | Refaire l'exemple F de l'énoncé ; essai à exécuter |
+| 7 | R12 | Arrivée dans exactement 7 jours, puis 6 jours | À 7 jours, acompte de 30 % arrondi au millier ; à 6 jours, net entier | Comparer aux règles de R12 ; essais à exécuter |
 
 ## Table de décision de l'annulation
 
@@ -38,6 +50,8 @@
 
 1. Deux sejour se chevauchent si : arrivee 1 < depart 2 et arrive2 < depart 1
 2. L'arrivée peut avoir lieu le jour du départ d'un autre client parce que le jour du départ n'est pas une nuit réservée. Par exemple, un client quitte le bungalow le matin du 14 janvier, l'équipe fait le ménage dans la journée, puis le client suivant arrive le 14 janvier. Les deux séjours n'ont aucune nuit en commun.
+3. Dans l'exemple C, la remise de fidélité est calculable, mais la remise longue durée (10 %) est plus élevée que celle de fidélité (8 %) : R10 interdit de cumuler et retient la plus forte. Dans l'exemple E, la remise de fidélité n'est pas applicable selon R9, car au moins une nuit est en haute saison ; il n'y a donc pas deux remises à comparer.
+4. La taxe vaut 2 000 Ar par adulte pour les sept premières nuits seulement. Avec deux adultes : `2 000 × 2 × 7 = 28 000 Ar` ; les sept nuits restantes ne sont pas taxées.
 
 ## Bogue le plus instructif
 
