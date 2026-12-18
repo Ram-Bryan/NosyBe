@@ -18,8 +18,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12/2026 11h57 | 1 | Comptage SQL des réservations confirmées en conflit (R2) | `d6fb681` | Syntaxe PHP vérifiée ; jeux de chevauchement à vérifier lors du branchement | Fonction ajoutée dans `Disponibilite` |
-| 2 | 18/12/2026 12h03| 1 | Ajout des périodes de fermeture au comptage des conflits (R2) | À compléter | Jeux de fermeture à vérifier après intégration | Requête unique sur réservations confirmées et fermetures |
-| 3 | | | | | | |
+| 2 | 18/12/2026 12h03| 1 | Ajout des périodes de fermeture au comptage des conflits (R2) | `68a65d3` | Syntaxe PHP vérifiée ; essais fermeture à refaire après intégration | Requête unique sur réservations confirmées et fermetures |
+| 3 | 18/12/2026 | 1 | Branchement du contrôle R2 sur `POST /devis` | À compléter après commit | Syntaxe PHP vérifiée ; essais formulaire à réaliser | La validation complète R1, R3 et R4 reste à intégrer avec la personne A |
 
 ## Relectures croisées
 

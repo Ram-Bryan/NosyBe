@@ -19,8 +19,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | 18/12/2026 | Assistant Codex | Ajouter le comptage SQL des réservations en conflit pour ma tâche R2 | Gardée, avec paramètres liés et période semi-ouverte | J’ai ajouté `Disponibilite::compterReservationsEnConflit()` | Syntaxe PHP vérifiée ; cas fonctionnels à vérifier au branchement | `d6fb681` |
-| 2 | 18/12/2026 | Assistant Codex | Ajouter les fermetures au contrôle SQL de disponibilité | Gardée | J’ai étendu la requête avec un `UNION ALL` sur `fermeture` et gardé les bornes semi-ouvertes | Syntaxe PHP et paramètres liés à vérifier | À compléter |
-| 3 | | | | | | | |
+| 2 | 18/12/2026 | Assistant Codex | Ajouter les fermetures au contrôle SQL de disponibilité | Gardée | J’ai étendu la requête avec un `UNION ALL` sur `fermeture` et gardé les bornes semi-ouvertes | Syntaxe PHP vérifiée ; essais fonctionnels à réaliser après intégration | `68a65d3` |
+| 3 | 18/12/2026 | Assistant Codex | Relier le contrôle de disponibilité à `POST /devis` | Gardée comme intégration partielle de R2 | J’ai ajouté le contrôle de conflits après garde-fous de dates et existence du bungalow | Syntaxe PHP vérifiée ; essais du formulaire à réaliser | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 

@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,8 +54,52 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
+Flight::route('POST /devis', function (): void {
+    $saisie = demande();
+    $db = Base::ouvrir();
+    $erreurs = [];
+
+    $arrivee = Dates::lire($saisie['arrivee']);
+    $depart = Dates::lire($saisie['depart']);
+
+    // Ces garde-fous évitent d'interroger la disponibilité avec des dates invalides.
+    if ($arrivee === null || $depart === null) {
+        $erreurs[] = 'Les dates doivent être de vraies dates au format AAAA-MM-JJ.';
+    } elseif ($saisie['depart'] <= $saisie['arrivee']) {
+        $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
+    } elseif ($saisie['arrivee'] < jourDuFormulaire()) {
+        $erreurs[] = 'L’arrivée ne peut pas être dans le passé.';
+    }
+
+    $bungalow = $db->prepare('SELECT id FROM bungalow WHERE id = :id');
+    $bungalow->execute([':id' => $saisie['id_bungalow']]);
+    if ($bungalow->fetchColumn() === false) {
+        $erreurs[] = 'Le bungalow demandé n’existe pas.';
+    }
+
+    if ($erreurs === []) {
+        $conflits = Disponibilite::compterReservationsEnConflit(
+            $db,
+            $saisie['id_bungalow'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+        if ($conflits > 0) {
+            $erreurs[] = 'Le bungalow est indisponible pour cette période.';
+        }
+    }
+
+    page([
+        'saisie' => $saisie,
+        'jour' => jourDuFormulaire(),
+        'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false],
+        'message' => $erreurs === []
+            ? ['type' => 'ok', 'texte' => 'Bungalow disponible pour cette période.']
+            : null,
+    ]);
+});
+
+// Routes restantes à ajouter (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
