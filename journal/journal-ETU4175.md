@@ -32,7 +32,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 13 | 18/12/2026 13h58 | 3 | Branchement de `POST /reserver` au service atomique | `182f2b5` | Confirmation avec numéro et acompte ; affichage des refus | Route reliée au service transactionnel |
 | 14 | 18/12/2026 14h03 | 3 | Démonstration de concurrence avec deux connexions (R15) | `6d56e5e` | Base temporaire ; course sans verrou et verrou immédiat | Script ajouté dans `concurrence.php` |
 | 15 | 18/12/2026 14h11 | 3 | Documenter la course concurrente et le verrou immédiat | `784d944` | Séquence sans verrou et effet de `BEGIN IMMEDIATE` expliqués | Réponse ajoutée dans `NOTES.md` |
-| 16 | 18/12/2026 14h16 | 3 | Vérifier le service et le script de concurrence (R15) | À compléter après commit | Deux insertions non protégées ; verrou occupé ; refus après commit ; rollback sur exception | Script et essais SQLite en mémoire réussis |
+| 16 | 18/12/2026 14h16 | 3 | Vérifier le service et le script de concurrence (R15) | `77e68ce` | Deux insertions non protégées ; verrou occupé ; refus après commit ; rollback sur exception | Script et essais SQLite en mémoire réussis |
 
 ## Relectures croisées
 
@@ -42,7 +42,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `b4396ff` | Relecture de R1/R3/R4 : prévoir le refus d'un nombre d'enfants négatif ; la validation actuelle pourrait sous-estimer les places occupées sur un POST direct | Correction ajoutée dans `9bc385c` |
 | 2 | `6931477` | Relecture statique de R5–R7 (commits `3e12faf`, `9de6047`, `6931477`) : bornes saisonnières, nuits de vendredi/samedi, arrondi et nuits incluses pour le minimum sont cohérents ; aucune correction de code relevée | Aucune correction demandée ; jeux A–D et cas R7 restent à vérifier |
-| 3 | | | |
+| 3 | `9f94d15` | Relecture statique de R13–R14 : paliers, saison de la nuit d'arrivée, arrondis, remboursement et reste dû cohérents ; aucun défaut relevé | Aucune correction demandée ; essais fonctionnels d'annulation à exécuter |
 
 ## Étiquettes de fin de niveau posées par moi
 
