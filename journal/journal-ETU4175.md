@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `b4396ff` | Relecture de R1/R3/R4 : prévoir le refus d'un nombre d'enfants négatif ; la validation actuelle pourrait sous-estimer les places occupées sur un POST direct | Correction ajoutée ; hash à noter après commit |
 | 2 | | | |
 | 3 | | | |
 

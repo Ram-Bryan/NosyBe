@@ -28,7 +28,12 @@ final class ValidationDemande
             $erreurs[] = 'Le séjour doit compter au moins un adulte.';
         }
 
-        $placesOccupees = $demande['adultes'] + intdiv($demande['enfants'] + 1, 2);
+        if ($demande['enfants'] < 0) {
+            $erreurs[] = 'Le nombre d’enfants ne peut pas être négatif.';
+        }
+
+        $enfants = max(0, $demande['enfants']);
+        $placesOccupees = $demande['adultes'] + intdiv($enfants + 1, 2);
         if ($placesOccupees > $capacite) {
             $erreurs[] = "La capacité du bungalow est dépassée ({$placesOccupees} places nécessaires pour {$capacite}).";
         }
