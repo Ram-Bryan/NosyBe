@@ -31,15 +31,17 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 11 | 18/12/2026 13h58 | Assistant Codex | Brancher le formulaire de réservation au service atomique | Gardée | J’ai ajouté `POST /reserver`, qui appelle le service et présente la confirmation ou les refus | Syntaxe PHP vérifiée ; essais réservation à réaliser | `182f2b5` |
 | 12 | 18/12/2026 14h03 | Assistant Codex | Écrire le script de preuve de concurrence avec deux connexions SQLite | Gardée | J’ai ajouté une démonstration sur fichiers temporaires : vérification/insertion non atomiques puis verrou immédiat avec `ReservationService` | Syntaxe PHP vérifiée ; script à exécuter | `6d56e5e` |
 | 13 | 18/12/2026 14h16 | Assistant Codex | Vérifier la réservation transactionnelle et le script à deux connexions | Résultats conformes | J’ai exécuté `concurrence.php` et des essais de service sur SQLite en mémoire | Deux demandes sans verrou insérées ; verrou protégé puis refus par conflit ; transaction annulée après erreur d'insertion | `77e68ce` |
-| 14 | 18/12/2026 15h02 | Assistant Codex | Résoudre les conflits de code entre réservation et annulation, puis relire R13–R14 | Routes conservées ; aucun défaut statique relevé dans l'annulation | J’ai conservé `/reserver` et `/annuler/@id` ainsi que leurs imports | Syntaxe PHP vérifiée ; essais fonctionnels d'annulation à exécuter | À compléter après commit |
+| 14 | 18/12/2026 15h02 | Assistant Codex | Résoudre les conflits de code entre réservation et annulation, puis relire R13–R14 | Routes conservées ; aucun défaut statique relevé dans l'annulation | J’ai conservé `/reserver` et `/annuler/@id` ainsi que leurs imports | Syntaxe PHP vérifiée ; essais fonctionnels d'annulation à exécuter | `a3c4842` |
+| 15 | 18/12/2026 15h23 | Assistant Codex | Implémenter et vérifier les bonus A et B | Code et démonstrations gardés | J’ai ajouté la recherche SQL de date libre, le déclencheur et sa démonstration par INSERT directs | Recherche multi-nuits, horizon bissextile sans date libre et erreur `CHEVAUCHEMENT` vérifiés | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
+2. Une chose comprise grâce à elle : J’ai compris que BEGIN IMMEDIATE protège la vérification et l’insertion ensemble, tandis que le déclencheur contrôle directement les insertions dans la base.
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+- R2 — Disponibilité : « Deux séjours se chevauchent si l’arrivée de chacun est avant le départ de l’autre. Le jour du départ n’est pas une nuit, donc un nouveau client peut arriver ce jour-là. »
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
 - [ ] Je peux expliquer l'ensemble du code livré.

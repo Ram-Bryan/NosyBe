@@ -63,6 +63,45 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
+Flight::route('POST /prochaine-arrivee', function (): void {
+    $donnees = Flight::request()->data;
+    $idBungalow = (int) $donnees->id_bungalow;
+    $nombreNuits = (int) $donnees->nombre_nuits;
+    $dateDebut = (string) $donnees->date_debut_recherche;
+    $db = Base::ouvrir();
+
+    $bungalow = $db->prepare('SELECT id FROM bungalow WHERE id = :id');
+    $bungalow->execute([':id' => $idBungalow]);
+
+    if ($bungalow->fetchColumn() === false) {
+        $message = ['type' => 'erreur', 'texte' => 'Le bungalow demandé n’existe pas.'];
+    } elseif ($nombreNuits < 1 || $nombreNuits > 30) {
+        $message = ['type' => 'erreur', 'texte' => 'Le nombre de nuits doit être compris entre 1 et 30.'];
+    } elseif (Dates::lire($dateDebut) === null) {
+        $message = ['type' => 'erreur', 'texte' => 'La date de début de recherche doit être une vraie date.'];
+    } else {
+        $arriveeLibre = Disponibilite::prochaineArriveeLibre(
+            $db,
+            $idBungalow,
+            $nombreNuits,
+            $dateDebut
+        );
+        $message = $arriveeLibre === null
+            ? ['type' => 'erreur', 'texte' => 'Aucune arrivée libre trouvée dans l’année de recherche.']
+            : ['type' => 'ok', 'texte' => "Première arrivée libre pour {$nombreNuits} nuits : {$arriveeLibre}."];
+    }
+
+    page([
+        'jour' => jourDuFormulaire(),
+        'rechercheLibre' => [
+            'id_bungalow' => $idBungalow,
+            'nombre_nuits' => $nombreNuits,
+            'date_debut_recherche' => $dateDebut,
+        ],
+        'message' => $message,
+    ]);
+});
+
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();

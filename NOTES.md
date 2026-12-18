@@ -16,10 +16,10 @@
 | Fichier / classe | Rôle |
 |---|---|
 | `public/index.php` | Routes Flight, lecture de la demande et préparation des données envoyées à la vue |
-| `src/Base.php` (`Bungalows\Base`) | Ouverture de la base SQLite et initialisation du schéma et des données |
+| `src/Base.php` (`Bungalows\Base`) | Ouvre la base SQLite, initialise le schéma et les données, et installe le déclencheur bonus |
 | `src/Dates.php` (`Bungalows\Dates`) | Validation des dates et opérations sur les nuits et les écarts en jours |
 | `src/ValidationDemande.php` (`Bungalows\ValidationDemande`) | Validation des dates, durée, adultes et capacité (R1, R3, R4) |
-| `src/Disponibilite.php` (`Bungalows\Disponibilite`) | Comptage SQL des réservations confirmées et fermetures en conflit (R2) |
+| `src/Disponibilite.php` (`Bungalows\Disponibilite`) | Comptage des conflits (R2) et recherche de la prochaine arrivée libre (bonus A) |
 | `src/Saison.php` (`Bungalows\Saison`) | Retourne le coefficient de saison d'une nuit (R5) |
 | `src/Tarif.php` (`Bungalows\Tarif`) | Calcule le prix d'une nuit selon la saison et le week-end (R6) |
 | `src/SejourMinimal.php` (`Bungalows\SejourMinimal`) | Détermine la durée minimale du séjour selon les nuits incluses (R7) |
@@ -29,6 +29,8 @@
 | `src/ReservationService.php` (`Bungalows\ReservationService`) | Revalide, recalcule et insère une réservation dans une transaction immédiate (R15) |
 | `concurrence.php` | Démontre la course concurrente avec deux connexions SQLite |
 | `src/Annulation.php` (`Bungalows\Annulation`) | Calcule la pénalité, le remboursement et le reste dû selon le délai et la haute saison (R13/R14) |
+| `bonus-declencheur.sql` | Déclencheur qui refuse une insertion confirmée chevauchant une autre réservation (bonus B) |
+| `bonus-declencheur-demo.php` | Vérifie le déclencheur avec deux insertions SQL directes |
 | `app/views/accueil.php` | Affichage du formulaire, des résultats et des réservations |
 
 ## Cas limites repérés (au moins 5)
@@ -44,6 +46,9 @@
 | 7 | R12 | Arrivée dans exactement 7 jours, puis 6 jours | À 7 jours, acompte de 30 % arrondi au millier ; à 6 jours, net entier | Comparer aux règles de R12 ; essais à exécuter |
 | 8 | R15 | Deux demandes vérifient la même période avant insertion | Sans transaction, les deux insertions passent ; avec le service, une seule réservation est confirmée | `php concurrence.php` : deux conflits après les insertions non protégées, puis refus de la seconde demande protégée |
 | 9 | R15 | La seconde demande arrive pendant que la première détient le verrou | SQLite bloque la seconde jusqu'à la fin de la transaction ; après le commit, elle est refusée comme occupée | `php concurrence.php` : seconde tentative bloquée, puis refus après le commit de A |
+| 10 | Bonus A | Recherche de plusieurs nuits pendant une réservation et une fermeture | Retourner le premier jour où toutes les nuits sont libres | Essai sur une base en mémoire : réservation et fermeture contournées avant de trouver la première date libre |
+| 11 | Bonus A | Aucune période disponible dans l'horizon annuel, y compris une année de 366 jours | Retourner aucune date | Essai sur une base en mémoire avec réservation couvrant l'année, cas bissextile compris |
+| 12 | Bonus B | Deux INSERT directs sur les mêmes nuits | Le premier passe, le second échoue avec `CHEVAUCHEMENT` | `php bonus-declencheur-demo.php` : premier INSERT accepté, second refusé |
 
 ## Table de décision de l'annulation
 
@@ -64,6 +69,12 @@
 6. Supprimer la réservation ferait perdre son historique : par exemple l'identité et les dates du séjour, ainsi que ses montants financiers (net, taxe, acompte versé). Après annulation, on perdrait aussi la trace du statut, de la pénalité, du remboursement et de la date d'annulation.
 7. Sans verrou, A et B peuvent toutes deux vérifier la même période libre avant qu'aucune insertion n'ait lieu. A insère et valide, puis B insère en se fiant à son contrôle précédent : il y a alors deux réservations qui se chevauchent. `BEGIN IMMEDIATE` prend le verrou d'écriture avant le contrôle de disponibilité. Le second processus ne peut pas faire son contrôle et son insertion pendant que le premier détient ce verrou ; après le commit de A, son contrôle voit le conflit et refuse la réservation.
 
+**Question bonus.** Non. Le déclencheur ajoute une protection au niveau de la base : un INSERT direct ou provenant d'un autre programme ne peut pas créer de chevauchement. `BEGIN IMMEDIATE` reste utile pour verrouiller dès le début la vérification de disponibilité et l'insertion réalisées par l'application, et pour que la seconde demande voie le conflit avant de tenter l'INSERT. Le déclencheur et la transaction protègent donc deux points différents.
+
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+- Symptôme : un horizon fixé arbitrairement à 365 jours peut couper trop tôt une recherche qui traverse une année bissextile.
+- Cause : une année civile peut durer 366 jours.
+- Correction : calculer la date anniversaire à partir du début de recherche, puis générer les arrivées jusqu'à cette borne exclusive.
+- Vérification : le cas sans date libre couvre toute l'année calculée et renvoie `null`.
+- Leçon : représenter « un an » avec les dates calendaires plutôt qu'un nombre de jours supposé constant.
