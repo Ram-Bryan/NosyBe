@@ -59,4 +59,36 @@ final class Remises
 
         return 0;
     }
+
+    /**
+     * Applique la remise la plus forte au sous-total (R10).
+     * En cas d'égalité, la remise longue durée est retenue.
+     *
+     * @return array{type: ?string, pourcentage: int, montant: int}
+     */
+    public static function calculerRemise(
+        int $sousTotal,
+        int $pourcentageLongueDuree,
+        int $pourcentageFidelite
+    ): array {
+        if ($pourcentageLongueDuree === 0 && $pourcentageFidelite === 0) {
+            return ['type' => null, 'pourcentage' => 0, 'montant' => 0];
+        }
+
+        if ($pourcentageLongueDuree >= $pourcentageFidelite) {
+            $type = 'longue durée';
+            $pourcentage = $pourcentageLongueDuree;
+        } else {
+            $type = 'fidélité';
+            $pourcentage = $pourcentageFidelite;
+        }
+
+        $montant = intdiv($sousTotal * $pourcentage + 50, 100);
+
+        return [
+            'type' => $type,
+            'pourcentage' => $pourcentage,
+            'montant' => $montant,
+        ];
+    }
 }

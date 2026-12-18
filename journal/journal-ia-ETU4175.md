@@ -22,7 +22,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 | 18/12/2026 12h03 | Assistant Codex | Ajouter les fermetures au contrôle SQL de disponibilité | Gardée | J’ai étendu la requête avec un `UNION ALL` sur `fermeture` et gardé les bornes semi-ouvertes | Syntaxe PHP vérifiée ; essais fonctionnels à réaliser après intégration | `68a65d3` |
 | 3 | 18/12/2026 12h07 | Assistant Codex | Relier le contrôle de disponibilité à `POST /devis` | Gardée comme intégration partielle de R2 | J’ai ajouté le contrôle de conflits après garde-fous de dates et existence du bungalow | Syntaxe PHP vérifiée ; essais du formulaire à réaliser | `65de0fc` |
 | 4 | 18/12/2026 12h55 | Assistant Codex | Ajouter le calcul du pourcentage de remise longue durée selon R8 | Gardée | J’ai créé `Remises::pourcentageLongueDuree()` avec les seuils 7 et 14 nuits | Syntaxe PHP vérifiée ; essais métier à réaliser | `5e343ab` |
-| 5 | 18/12/2026 12h59 | Assistant Codex | Ajouter le calcul de la remise de fidélité selon R9 | Gardée | J’ai ajouté le comptage SQL des séjours terminés et les seuils de 5 % et 8 %, avec le cas haute saison en paramètre | Syntaxe PHP vérifiée ; essais métier à réaliser | À compléter après commit |
+| 5 | 18/12/2026 12h59 | Assistant Codex | Ajouter le calcul de la remise de fidélité selon R9 | Gardée | J’ai ajouté le comptage SQL des séjours terminés et les seuils de 5 % et 8 %, avec le cas haute saison en paramètre | Syntaxe PHP vérifiée ; essais métier à réaliser | `933b276` |
+| 6 | 18/12/2026 13h03 | Assistant Codex | Choisir et calculer la remise applicable selon R10 | Gardée | J’ai ajouté la sélection du taux le plus fort, la priorité durée en cas d’égalité et l’arrondi entier | Syntaxe PHP vérifiée ; essais métier à réaliser | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 

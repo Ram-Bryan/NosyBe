@@ -22,7 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12/2026 12h07 | 1 | Branchement du contrôle R2 sur `POST /devis` | `65de0fc` | Syntaxe PHP vérifiée ; essais formulaire à réaliser | La validation complète R1, R3 et R4 reste à intégrer avec la personne A |
 | 4 | 18/12/2026 12h13 | 1 | Réponse à la question 2 dans `NOTES.md` | `6e89ee2` | Explication du chevauchement des nuits et du ménage entre deux clients | Départ et arrivée le même jour ne partagent aucune nuit |
 | 5 | 18/12/2026 12h56 | 2 | Calcul du pourcentage de remise longue durée (R8) | `5e343ab` | Seuils 7 nuits : 10 % ; 14 nuits : 15 % | Méthode ajoutée dans `Remises` |
-| 6 | 18/12/2026 12h59 | 2 | Calcul du pourcentage de remise de fidélité (R9) | À compléter après commit | Séjours confirmés terminés comptés par courriel normalisé ; remise coupée en haute saison | Le calcul de haute saison est fourni en paramètre par l’appelant |
+| 6 | 18/12/2026 12h59 | 2 | Calcul du pourcentage de remise de fidélité (R9) | `933b276` | Syntaxe PHP vérifiée ; jeux de fidélité à faire | Le calcul de haute saison est fourni en paramètre par l'appelant |
+| 7 | 18/12/2026 13h03 | 2 | Choix et calcul de la remise retenue (R10) | À compléter après commit | Remise la plus forte retenue ; égalité favorable à la durée ; arrondi à l'ariary | Méthode préparée dans `Remises` |
 
 ## Relectures croisées
 
