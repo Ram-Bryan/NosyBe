@@ -41,8 +41,8 @@
 | 5 | R10 | Taux de fidélité égal au taux de durée | Une seule remise est retenue, celle de durée | Comparer `calculerRemise()` à un cas d'égalité ; essai à exécuter |
 | 6 | R11 | Séjour de 14 nuits, deux adultes | Taxer 7 nuits seulement : 28 000 Ar | Refaire l'exemple F de l'énoncé ; essai à exécuter |
 | 7 | R12 | Arrivée dans exactement 7 jours, puis 6 jours | À 7 jours, acompte de 30 % arrondi au millier ; à 6 jours, net entier | Comparer aux règles de R12 ; essais à exécuter |
-| 8 | R15 | Deux demandes simultanées pour la même période | Une seule réservation doit être confirmée | Exécuter `php concurrence.php` ; à faire |
-| 9 | R15 | La seconde demande arrive pendant que la première détient le verrou | Elle ne peut pas vérifier puis insérer avant la première | Exécuter `php concurrence.php` ; à faire |
+| 8 | R15 | Deux demandes vérifient la même période avant insertion | Sans transaction, les deux insertions passent ; avec le service, une seule réservation est confirmée | `php concurrence.php` : deux conflits après les insertions non protégées, puis refus de la seconde demande protégée |
+| 9 | R15 | La seconde demande arrive pendant que la première détient le verrou | SQLite bloque la seconde jusqu'à la fin de la transaction ; après le commit, elle est refusée comme occupée | `php concurrence.php` : seconde tentative bloquée, puis refus après le commit de A |
 
 ## Table de décision de l'annulation
 
