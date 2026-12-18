@@ -29,7 +29,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. condition : arrivee 1 < depart 2 et arrive2 < depart 1
 2. 
 
 ## Bogue le plus instructif
