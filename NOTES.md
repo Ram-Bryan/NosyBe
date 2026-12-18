@@ -29,8 +29,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
-2. 
+1. Deux sejour se chevauchent si : arrivee 1 < depart 2 et arrive2 < depart 1
+2. Une arrivée le jour d’un départ est possible parce que le premier séjour n’inclut pas la nuit du départ ; le bungalow peut être préparé et accueillir le client suivant ce jour-là.
 
 ## Bogue le plus instructif
 
