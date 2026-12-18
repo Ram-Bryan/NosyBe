@@ -27,6 +27,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 7 | 18/12/2026 13h04 | Assistant Codex | Calculer la taxe de séjour selon R11 | Gardée | J’ai créé `TaxeSejour::calculer()` avec les sept premières nuits seulement | Syntaxe PHP vérifiée ; essais métier à réaliser | `d128ac6` |
 | 8 | 18/12/2026 13h10 | Assistant Codex | Calculer l’acompte selon R12 | Gardée | J’ai créé `Acompte::calculer()` avec calcul entier du plafond au millier et paiement intégral à moins de 7 jours | Syntaxe PHP vérifiée ; essais métier à réaliser | `2374dc7` |
 | 9 | 18/12/2026 13h17 | Assistant Codex | Intégrer les calculs R8–R12 au devis et afficher le détail financier | Gardée | J’ai relié le prix des nuits de A aux calculs de remise, taxe et acompte, puis ajouté les lignes du devis | Syntaxes PHP vérifiées ; jeux tarifaires de l’énoncé à réaliser | `597b397` |
+| 10 | 18/12/2026 13h55 | Assistant Codex | Créer le service transactionnel de réservation conforme à R15 | Gardée | J’ai créé `ReservationService::reserver()` avec revalidation, recalcul du devis et insertion sous `BEGIN IMMEDIATE` | Syntaxe PHP vérifiée ; scénario de concurrence et jeux réservation à réaliser | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 
