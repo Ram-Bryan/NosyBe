@@ -22,6 +22,7 @@
 | `src/Disponibilite.php` (`Bungalows\Disponibilite`) | Comptage SQL des réservations confirmées et fermetures en conflit (R2) |
 | `src/Saison.php` (`Bungalows\Saison`) | Retourne le coefficient de saison d'une nuit (R5) |
 | `src/Tarif.php` (`Bungalows\Tarif`) | Calcule le prix d'une nuit selon la saison et le week-end (R6) |
+| `src/SejourMinimal.php` (`Bungalows\SejourMinimal`) | Détermine la durée minimale du séjour selon les nuits incluses (R7) |
 | `app/views/accueil.php` | Affichage du formulaire, des résultats et des réservations |
 
 ## Cas limites repérés (au moins 5)

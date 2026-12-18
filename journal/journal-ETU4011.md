@@ -18,8 +18,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d’essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12/2026, 12h11 | 1 | Validation des dates, de la capacité et des adultes/durée (R1, R3, R4) | `b4396ff` | Cas capacité Ylang 2/1 ; date invalide avec `curl` ; autres refus combinés vérifiés | Syntaxe PHP vérifiée ; R2 laissé à B |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 2 | 18/12/2026, 12h55 | 2 | Coefficient saisonnier appliqué à une nuit (R5) | `3e12faf` | Syntaxe PHP vérifiée ; cas saisonniers non exécutés | Coefficients 150/120/100 selon le mois et le jour |
+| 3 | 18/12/2026, 12h57 | 2 | Prix par nuit selon la saison et le week-end (R6) | `9de6047` | Syntaxe PHP vérifiée ; exemples de prix non exécutés | Détail nuit par nuit et sous-total ajoutés à `/devis` |
 
 ## Relectures croisées
 
