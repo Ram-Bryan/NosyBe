@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAHARINJATOVO Ianjara Nomena
+**Numéro étudiant :** ETU004011
+**Binôme avec :** RAMBOLIARISOA Tsihoarana Hasinarivo Bryan (ETU004175)
 
 ## Mode d'emploi
 
