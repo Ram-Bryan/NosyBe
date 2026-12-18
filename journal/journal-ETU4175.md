@@ -33,6 +33,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 14 | 18/12/2026 14h03 | 3 | Démonstration de concurrence avec deux connexions (R15) | `6d56e5e` | Base temporaire ; course sans verrou et verrou immédiat | Script ajouté dans `concurrence.php` |
 | 15 | 18/12/2026 14h11 | 3 | Documenter la course concurrente et le verrou immédiat | `784d944` | Séquence sans verrou et effet de `BEGIN IMMEDIATE` expliqués | Réponse ajoutée dans `NOTES.md` |
 | 16 | 18/12/2026 14h16 | 3 | Vérifier le service et le script de concurrence (R15) | `77e68ce` | Deux insertions non protégées ; verrou occupé ; refus après commit ; rollback sur exception | Script et essais SQLite en mémoire réussis |
+| 17 | 18/12/2026 15h23 | Bonus | Réaliser les bonus A et B | À compléter après commit | Prochaine arrivée libre, déclencheur anti-chevauchement et démonstration directe | Horizon annuel (dont année bissextile) vérifié en mémoire ; démo du déclencheur réussie |
 
 ## Relectures croisées
 
@@ -50,4 +51,4 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|
 | 1 | `niveau-1` | |
 | 2 | `niveau-2` | 8a1c34e |
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` | 02daf2c |
