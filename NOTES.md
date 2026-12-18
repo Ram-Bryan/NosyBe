@@ -28,6 +28,7 @@
 | `src/Acompte.php` (`Bungalows\Acompte`) | Calcule l'acompte en ligne selon le net et le délai avant l'arrivée (R12) |
 | `src/ReservationService.php` (`Bungalows\ReservationService`) | Revalide, recalcule et insère une réservation dans une transaction immédiate (R15) |
 | `concurrence.php` | Démontre la course concurrente avec deux connexions SQLite |
+| `src/Annulation.php` (`Bungalows\Annulation`) | Calcule la pénalité, le remboursement et le reste dû selon le délai et la haute saison (R13/R14) |
 | `app/views/accueil.php` | Affichage du formulaire, des résultats et des réservations |
 
 ## Cas limites repérés (au moins 5)
@@ -46,9 +47,12 @@
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+| Palier (jours avant l'arrivée) | Pénalité hors haute saison | Palier haute saison (seuils doublés) | Pénalité haute saison |
+|---|---:|---|---:|
+| 14 jours ou plus | 0 % | 28 jours ou plus | 0 % |
+| 7 à 13 jours | 30 % | 14 à 27 jours | 30 % |
+| 2 à 6 jours | 70 % | 4 à 13 jours | 70 % |
+| 0 ou 1 jour, ou arrivée dépassée | 100 % | 0 à 3 jours, ou arrivée dépassée | 100 % |
 
 ## Réponses aux questions
 
@@ -56,6 +60,8 @@
 2. L'arrivée peut avoir lieu le jour du départ d'un autre client parce que le jour du départ n'est pas une nuit réservée. Par exemple, un client quitte le bungalow le matin du 14 janvier, l'équipe fait le ménage dans la journée, puis le client suivant arrive le 14 janvier. Les deux séjours n'ont aucune nuit en commun.
 3. Dans l'exemple C, la remise de fidélité est calculable, mais la remise longue durée (10 %) est plus élevée que celle de fidélité (8 %) : R10 interdit de cumuler et retient la plus forte. Dans l'exemple E, la remise de fidélité n'est pas applicable selon R9, car au moins une nuit est en haute saison ; il n'y a donc pas deux remises à comparer.
 4. La taxe vaut 2 000 Ar par adulte pour les sept premières nuits seulement. Avec deux adultes : `2 000 × 2 × 7 = 28 000 Ar` ; les sept nuits restantes ne sont pas taxées.
+5. La pénalité dépend de la saison de la nuit d'arrivée. Pour une arrivée le 14 juillet, hors haute saison, annuler 13 jours avant donne 30 %. Pour une arrivée le 15 juillet, la nuit d'arrivée est en haute saison : les seuils sont doublés, et 13 jours avant correspond au palier de 4 à 13 jours, donc 70 %. Seule la nuit d'arrivée détermine ce palier spécial.
+6. Supprimer la réservation ferait perdre son historique : par exemple l'identité et les dates du séjour, ainsi que ses montants financiers (net, taxe, acompte versé). Après annulation, on perdrait aussi la trace du statut, de la pénalité, du remboursement et de la date d'annulation.
 7. Sans verrou, A et B peuvent toutes deux vérifier la même période libre avant qu'aucune insertion n'ait lieu. A insère et valide, puis B insère en se fiant à son contrôle précédent : il y a alors deux réservations qui se chevauchent. `BEGIN IMMEDIATE` prend le verrou d'écriture avant le contrôle de disponibilité. Le second processus ne peut pas faire son contrôle et son insertion pendant que le premier détient ce verrou ; après le commit de A, son contrôle voit le conflit et refuse la réservation.
 
 ## Bogue le plus instructif
