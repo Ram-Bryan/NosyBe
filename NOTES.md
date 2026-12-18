@@ -26,6 +26,7 @@
 | `src/Remises.php` (`Bungalows\Remises`) | Calcule les remises de durée et fidélité, puis choisit et calcule la remise retenue (R8–R10) |
 | `src/TaxeSejour.php` (`Bungalows\TaxeSejour`) | Calcule la taxe sur les sept premières nuits (R11) |
 | `src/Acompte.php` (`Bungalows\Acompte`) | Calcule l'acompte en ligne selon le net et le délai avant l'arrivée (R12) |
+| `src/Annulation.php` (`Bungalows\Annulation`) | Calcule la pénalité, le remboursement et le reste dû selon le délai et la haute saison (R13/R14) |
 | `app/views/accueil.php` | Affichage du formulaire, des résultats et des réservations |
 
 ## Cas limites repérés (au moins 5)
@@ -42,9 +43,12 @@
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+| Palier (jours avant l'arrivée) | Pénalité hors haute saison | Palier haute saison (seuils doublés) | Pénalité haute saison |
+|---|---:|---|---:|
+| 14 jours ou plus | 0 % | 28 jours ou plus | 0 % |
+| 7 à 13 jours | 30 % | 14 à 27 jours | 30 % |
+| 2 à 6 jours | 70 % | 4 à 13 jours | 70 % |
+| 0 ou 1 jour, ou arrivée dépassée | 100 % | 0 à 3 jours, ou arrivée dépassée | 100 % |
 
 ## Réponses aux questions
 
